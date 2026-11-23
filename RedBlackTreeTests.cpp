@@ -304,6 +304,31 @@ void TestGetMinimumMaximum(){
 	cout << "PASSED!" << endl << endl;
 }
 
+void TestRemove(){
+	cout << "Testing Remove..." << endl;
+	RedBlackTree *rbt = new RedBlackTree();
+
+	rbt = new RedBlackTree();
+	rbt->Insert(40);
+	rbt->Insert(22);
+	rbt->Insert(15);
+	rbt->Insert(31);
+	rbt->Insert(55);
+	rbt->Insert(12);
+	rbt->Insert(17);
+	rbt->Insert(29);
+	rbt->Insert(34);
+	
+	cout << "rbt: " << rbt->ToInfixString() << endl;
+	rbt ->Remove(29);
+	cout << "rbt: " << rbt->ToInfixString() << endl;
+	rbt -> Remove(40);
+	cout << "rbt: " << rbt->ToInfixString() << endl;
+	rbt->Remove(22);	
+	cout << "rbt: " << rbt->ToInfixString() << endl;
+
+
+}
 
 
 
@@ -327,6 +352,7 @@ int main(){
 
 	TestContains();
 	TestGetMinimumMaximum();
+	TestRemove();
 
 	
 	cout << "ALL TESTS PASSED!!" << endl;
