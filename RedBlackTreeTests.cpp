@@ -334,6 +334,62 @@ void TestRemove(){
 
 }
 
+void CopyConstructorDeepTest(){
+	cout<< "deep copy tests... \n";
+
+	RedBlackTree rbt3 = RedBlackTree();
+	rbt3.Insert(12);
+	rbt3.Insert(10);
+	rbt3.Insert(0);
+
+	//cout << "rbt3: " << rbt3.ToPrefixString() << endl;
+	assert(rbt3.ToPrefixString() == " B10  R0  R12 ");
+
+	RedBlackTree rbt4 = RedBlackTree(rbt3);
+
+	string s3 = rbt3.ToPrefixString();
+	//cout << "s3: " << s3 << endl;
+	string s4 = rbt4.ToPrefixString();
+	//cout << "s4: " << s4 << endl;
+	assert(rbt3.Size() == rbt4.Size());
+	assert(s3 == s4);
+
+	// thoroughly test rbt3 and rbt4 by doing inserts
+	// that should invoke rotations, this helps ensure that 
+	// the trees aren't intertwined with one another
+	rbt4.Insert(1000);
+	rbt4.Insert(1001);
+	rbt4.Insert(1002);
+	rbt4.Insert(1003);
+	rbt4.Insert(1004);
+
+	rbt3.Insert(200);
+
+	assert(rbt3.Size() != rbt4.Size());
+	s3 = rbt3.ToPrefixString();
+	s4 = rbt4.ToPrefixString();
+	assert(s3 != s4);
+
+	//cout << "rbt3: " << rbt3.ToPrefixString() << endl;
+	assert(rbt3.ToPrefixString() == " B10  B0  B12  R200 ");
+	//cout << "rbt4: " << rbt4.ToPrefixString() << endl;
+	assert(rbt4.ToPrefixString() == " B1000  R10  B0  B12  R1002  B1001  B1003  R1004 ");
+
+
+	// copy of empty tree
+	RedBlackTree rbt5 = RedBlackTree();
+	RedBlackTree rbt6 = RedBlackTree(rbt5);
+	assert(rbt5.ToPrefixString() == "");
+	assert(rbt6.ToPrefixString() == "");
+
+	rbt5.Insert(65);
+	assert(rbt5.ToPrefixString() == " B65 ");
+
+	rbt6.Insert(32);
+	assert(rbt6.ToPrefixString() == " B32 ");
+
+	cout << "PASSED!" << endl << endl;
+}
 
 
 
@@ -357,6 +413,7 @@ int main(){
 	TestContains();
 	TestGetMinimumMaximum();
 	TestRemove();
+	CopyConstructorDeepTest();
 
 	
 	cout << "ALL TESTS PASSED!!" << endl;
