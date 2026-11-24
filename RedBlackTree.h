@@ -23,7 +23,7 @@ class RedBlackTree{
     RedBlackTree(); //main constructor
     RedBlackTree(int val);
     RedBlackTree(const RedBlackTree& rbtSource); //should be the copy constructor
-    ~RedBlackTree();//since we're using pointers throw this in here
+    ~RedBlackTree(){while(root != nullptr){Remove(root -> data);}};//since we're using pointers throw this in here
 
     void Insert(int val);
     bool Contains(int val);

@@ -21,6 +21,7 @@ RedBlackTree:: RedBlackTree(const RedBlackTree& rbtSource){//should be the copy 
     numItems = rbtSource.numItems;
 
     if(rbtSource.root == nullptr){
+        root = nullptr;
         return;
     }
 
@@ -34,7 +35,7 @@ RBTNode* RedBlackTree:: CopySubTree(RBTNode const * node, RBTNode * parent){
 
     RBTNode * newNode = new RBTNode();
     newNode -> color = node -> color;
-    newNode -> parent = node -> parent;
+    newNode -> parent = parent;
     newNode -> data = node -> data;
 
     newNode -> left = CopySubTree(node -> left, newNode);
@@ -43,8 +44,6 @@ RBTNode* RedBlackTree:: CopySubTree(RBTNode const * node, RBTNode * parent){
     return newNode;
 }
 
-RedBlackTree:: ~RedBlackTree(){ // destructor
-}
 
 void RedBlackTree:: Insert(int val){
     if(Contains(val)){ // checks for duplicates, if dup, end here

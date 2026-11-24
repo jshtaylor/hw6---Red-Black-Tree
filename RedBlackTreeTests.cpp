@@ -234,8 +234,11 @@ void TestCopyConstructor(){
 
 	rbt1.Insert(200);
 	assert(rbt2.ToPrefixString() != rbt1.ToPrefixString());
+	rbt1.~RedBlackTree();
+	rbt2.~RedBlackTree();
 
-	cout << "PASSED!" << endl << endl;
+	//cout << "PASSED!" << endl << endl;
+	cout << "where is this segFault? \n";
 }
 
 
@@ -326,6 +329,7 @@ void TestRemove(){
 	cout << "rbt: " << rbt->ToInfixString() << endl;
 	rbt->Remove(22);	
 	cout << "rbt: " << rbt->ToInfixString() << endl;
+	rbt -> ~RedBlackTree();
 
 
 }
