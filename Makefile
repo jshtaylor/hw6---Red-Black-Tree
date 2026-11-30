@@ -4,4 +4,5 @@ clean:
 	-rm -f firsttest RBTest
 first:
 	g++ -g -Wall -O3 RedBlackTreeTestsFirstStep.cpp RedBlackTree.cpp -o firsttest
-
+check:
+	g++ -g -Wall -O3 RedBlackTree.cpp RemoveCheckpointTests.cpp -o checkpoint
