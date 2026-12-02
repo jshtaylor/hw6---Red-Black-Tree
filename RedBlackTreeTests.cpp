@@ -128,6 +128,8 @@ void TestInsertFourthNode(){
 	cout << "TESTS MISSING" << endl << endl;
 	
 	cout << "PASSED!" << endl << endl;
+
+	delete rbt;
 }
 
 void TestInsertFifthNode(){
@@ -287,8 +289,6 @@ void TestContains(){
 void TestGetMinimumMaximum(){
 	cout << "Testing Get Minimum and Get Maximum..." << endl;
 	RedBlackTree *rbt = new RedBlackTree();
-
-	rbt = new RedBlackTree();
 	rbt->Insert(40);
 	rbt->Insert(22);
 	rbt->Insert(15);
@@ -302,16 +302,13 @@ void TestGetMinimumMaximum(){
 	assert(rbt->GetMax() == 55);
 	assert(rbt->GetMin() == 12);
 	cout << "max: " << rbt-> GetMax() << " min: " << rbt-> GetMin() << endl;
-	delete rbt;
-
 	cout << "PASSED!" << endl << endl;
+	delete rbt;
 }
 
 void TestRemove(){
 	cout << "Testing Remove..." << endl;
 	RedBlackTree *rbt = new RedBlackTree();
-
-	rbt = new RedBlackTree();
 	rbt->Insert(40);
 	rbt->Insert(22);
 	rbt->Insert(15);
@@ -329,9 +326,7 @@ void TestRemove(){
 	cout << "rbt: " << rbt->ToInfixString() << endl;
 	rbt->Remove(22);	
 	cout << "rbt: " << rbt->ToInfixString() << endl;
-	rbt -> ~RedBlackTree();
-
-
+	delete rbt;
 }
 
 void CopyConstructorDeepTest(){
