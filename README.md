@@ -11,3 +11,7 @@ InsertFix is how the tree self balances using the helpers get uncle and rotate l
 The tree Uses the RBTNode struct which has the data: data - int value of the node, color - red or black(defined as shorts 0 or 1), left - left child, right - right child, and parent
 
 RedBlackTree.cpp has all of the main function with the exception of the deconstructor which is implemented as a inline function in the headerfile
+
+There are currently Six different make file variants for the different test that are being run, the main ones to note are all, clean, and valgrind. These are of course the default which runs through all of the main test, clean which will remove any of the executables that can be created with the make file and Valgrind automtically runs the executable for all, you can change the compile on that since there seems to be no memory leaks in the RedBlackTree.cpp
+
+The RBT has been fully implemented and is fully memory safe which is really good.
